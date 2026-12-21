@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bahçe Kahve · Kendi kahveni yap (örnek site)</title>
+<meta name="theme-color" content="#1a120c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="../motor/resim/el-logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../motor/resim/el-apple.png">
+<link rel="stylesheet" href="ortak.css">
+<style>
+:root{--zemin:#1a120c;--yazi:#fbf3e7;--soluk:rgba(251,243,231,.68);--cizgi:rgba(251,243,231,.16);--cip:rgba(251,243,231,.07);--cip-acik:rgba(217,160,102,.18);--vurgu:#d9a066;--vurgu-ust:#24170d}
+body{background:var(--zemin);color:var(--yazi);font-family:Inter,system-ui,sans-serif;min-height:100svh}
+h1,h2,.marka{font-family:Fraunces,Georgia,serif}
+.ust{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:1.4rem;padding:1rem 1.6rem;background:linear-gradient(rgba(20,13,8,.7),transparent)}
+.marka{font-size:1.45rem;font-weight:600;letter-spacing:.01em;text-decoration:none;color:inherit;display:flex;align-items:center;gap:.55rem}
+.marka i{width:30px;height:30px;border-radius:50%;background:var(--vurgu);display:grid;place-items:center;font-style:normal;color:var(--vurgu-ust);font-size:.95rem}
+#sekmeler{display:flex;gap:.3rem;margin-inline:auto;background:rgba(20,13,8,.78);padding:.3rem;border-radius:999px;border:1px solid var(--cizgi)}
+#sekmeler button{border:0;background:none;padding:.5rem 1rem;border-radius:999px;font-size:.92rem;color:var(--soluk);transition:background .2s,color .2s}
+#sekmeler button:hover{color:var(--yazi)}
+#sekmeler button[aria-pressed="true"]{background:var(--yazi);color:var(--zemin)}
+body.kur-acik #sekmeler button{background:none;color:var(--soluk)}
+.sag-ust{display:flex;gap:.6rem;align-items:center}
+#kurBtn{border:1px solid var(--vurgu);background:rgba(217,160,102,.14);color:var(--yazi);padding:.6rem 1.05rem;border-radius:999px;font-weight:600;font-size:.9rem;transition:background .2s,translate .15s}
+#kurBtn:hover{translate:0 -2px;background:rgba(217,160,102,.25)}
+#kurBtn[aria-pressed="true"]{background:var(--vurgu);color:var(--vurgu-ust)}
+.sepet{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--cizgi);background:rgba(20,13,8,.45);display:grid;place-items:center}
+.sepet svg{width:20px;height:20px}
+#sepetSay{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:99px;background:var(--vurgu);color:var(--vurgu-ust);font-size:.72rem;font-weight:700;display:grid;place-items:center}
+#sahne{position:fixed;inset:0;--ux:39%;--uh:.46;--uw:.42;--taban-min:165px}
+#sahne::after{background:linear-gradient(transparent,rgba(15,10,6,.25))}
+#sahne::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(15,10,6,.45));z-index:0;pointer-events:none}
+.ipucu{position:absolute;left:var(--ux);translate:-50% 0;top:5.2rem;margin:0;font-size:.78rem;color:rgba(255,248,236,.8);letter-spacing:.04em;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+body.kur-acik .ipucu{display:none}
+.panel{position:fixed;z-index:10;top:84px;right:1.4rem;bottom:1.4rem;width:min(410px,34vw);display:flex;flex-direction:column;background:rgba(24,16,10,.66);backdrop-filter:blur(18px) saturate(1.1);border:1px solid var(--cizgi);border-radius:24px;overflow:hidden}
+.panel>div{display:flex;flex-direction:column;min-height:0;flex:1}
+.kaydir{overflow:auto;padding:1.5rem 1.5rem .5rem;flex:1;scrollbar-width:thin}
+.kat-yazi{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vurgu);margin:0 0 .4rem}
+h1{font-size:2.1rem;line-height:1.05;margin:0 0 .5rem;font-weight:600}
+#acik,.alt-yazi{color:var(--soluk);margin:0 0 1rem;line-height:1.45;font-size:.95rem}
+.etiket{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);margin:1.2rem 0 .55rem}
+#sabit{display:flex;flex-wrap:wrap;gap:.4rem}
+#sabit span{display:flex;align-items:center;gap:.4rem;font-size:.85rem;padding:.25rem .7rem .25rem .3rem;border-radius:999px;background:rgba(251,243,231,.1)}
+#sabit img{width:28px;height:28px;object-fit:contain}
+#tarif{display:flex;flex-wrap:wrap;gap:.45rem}
+#ekler{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#ekler .cip{padding-inline-end:.45rem}#ekler .cip span{white-space:normal;line-height:1.15;font-size:.82rem;flex:1}#ekler .cip small{display:none}
+.alt{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem 1.3rem;border-top:1px solid var(--cizgi)}
+.alt .tutar{display:flex;flex-direction:column}
+.alt .tutar small{color:var(--soluk);font-size:.75rem}
+.alt .tutar b{font-family:Fraunces,serif;font-size:1.6rem;font-weight:600}
+.btn{margin-inline-start:auto;border:0;background:var(--vurgu);color:var(--vurgu-ust);font-weight:600;padding:.85rem 1.3rem;border-radius:14px;transition:translate .15s,filter .2s}
+.btn:hover{translate:0 -2px;filter:brightness(1.06)}
+.btn:active{translate:0 1px}
+.btn.ikincil{background:none;border:1px solid var(--cizgi);color:var(--yazi);margin:0}
+#fiyat{display:none}
+#liste{position:fixed;z-index:10;left:1.4rem;right:calc(min(410px,34vw) + 2.8rem);bottom:1.2rem;display:flex;gap:.6rem;overflow-x:auto;padding:.4rem;scrollbar-width:none;mask:linear-gradient(90deg,#000 92%,transparent)}
+#liste button{flex:none;width:118px;border:1px solid transparent;background:rgba(20,13,8,.5);backdrop-filter:blur(10px);border-radius:18px;padding:.5rem .5rem .6rem;display:flex;flex-direction:column;align-items:center;gap:.25rem;transition:translate .15s,border-color .2s,background .2s}
+#liste button:hover{translate:0 -3px}
+#liste button[aria-current="true"]{border-color:var(--vurgu);background:rgba(217,160,102,.2)}
+#liste img{height:64px;width:auto;object-fit:contain}
+#liste span{font-size:.76rem;line-height:1.15;text-align:center;min-height:2.3em;display:flex;align-items:center}
+#liste b{font-size:.78rem;color:var(--vurgu);font-weight:600}
+body.kur-acik #liste{opacity:.35;pointer-events:none}
+@media (max-width:860px){
+  .ust{padding:.7rem .9rem;gap:.6rem;flex-wrap:wrap}
+  .marka{font-size:1.15rem}.marka i{width:26px;height:26px}
+  #sekmeler{order:3;width:100%;margin:0;justify-content:space-between;overflow-x:auto}
+  #sekmeler button{padding:.42rem .7rem;font-size:.83rem;white-space:nowrap}
+  .sag-ust{margin-inline-start:auto}
+  #kurBtn{padding:.5rem .8rem;font-size:.8rem}
+  #sahne{position:relative;height:68svh;--ux:50%;--uh:.48;--uw:.8;--taban-min:100px}
+  #sahne::before{display:none}
+  #liste{position:relative;left:auto;right:auto;bottom:auto;margin:-5.2rem .6rem 0;z-index:5;mask:none}
+  #liste button{width:98px}
+  #liste img{height:52px}
+  body.kur-acik #liste{display:none}
+  .panel{position:relative;top:auto;right:auto;bottom:auto;width:auto;margin:.8rem .6rem 1rem;border-radius:22px}
+  .kaydir{padding:1.2rem 1.1rem .4rem;overflow:visible}
+  .alt{position:sticky;bottom:0;background:rgba(24,16,10,.92);backdrop-filter:blur(12px);padding:.8rem 1.1rem}
+  h1{font-size:1.75rem}
+  .ipucu{display:none}
+}
+:root{--cekmece:#21170f}
+.kur-baslik{left:2rem;top:6.2rem;color:#fffaf0;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.kur-baslik small{color:var(--vurgu)}
+.kur-baslik b{font-family:Fraunces,serif;font-size:clamp(2rem,3.6vw,3.4rem)}
+.btn.vurgulu{border-color:var(--vurgu);color:var(--vurgu)}
+.alt{flex-wrap:wrap}
+.alt .btn.ikincil{padding:.8rem .9rem}
+#kurTemizle{font-size:.85rem;opacity:.8}
+.acilis{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#1a120c;color:var(--yazi);animation:acilis .7s ease 1.3s forwards;pointer-events:none}
+.acilis div{display:flex;flex-direction:column;align-items:center;gap:.8rem;animation:yuksel .6s both}
+.acilis b{font-family:Fraunces,serif;font-size:2.4rem;font-weight:600}
+.acilis small{color:var(--soluk);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}
+.acilis i{width:46px;height:46px;border-radius:50%;background:var(--vurgu);display:grid;place-items:center;font-style:normal;color:var(--vurgu-ust);font-family:Fraunces,serif;font-size:1.3rem;position:relative}
+.acilis i::before,.acilis i::after{content:"";position:absolute;bottom:100%;left:40%;width:6px;height:22px;border-radius:6px;background:linear-gradient(transparent,rgba(255,250,240,.6));filter:blur(2px);animation:buhar 1.6s ease-in infinite}
+.acilis i::after{left:58%;animation-delay:-.8s}
+@keyframes acilis{to{opacity:0;visibility:hidden}}
+.panel-ust{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.gezin{display:flex;gap:.35rem}
+.gezin button{width:34px;height:34px;border-radius:50%;border:1px solid var(--cizgi);background:none;color:var(--yazi);transition:background .2s}
+.gezin button:hover{background:var(--cip)}
+@media (max-width:860px){body.kur-acik #sahne{position:sticky;top:0;height:50svh;z-index:12;box-shadow:0 10px 24px rgba(0,0,0,.35);--uh:.5;--taban-min:20px;--taban-max:34px}body.kur-acik .panel{margin-top:.6rem}.kur-baslik{left:1rem;right:auto;top:6.8rem;max-width:46vw}.kur-baslik b{font-size:1.35rem}.kur-baslik small{font-size:.62rem}.alt{gap:.5rem}.alt .tutar b{font-size:1.35rem}}
+/* EL Digital iletişim */
+#elBtn{display:flex;align-items:center;gap:.5rem;border:1px solid var(--cizgi);background:rgba(20,13,8,.45);backdrop-filter:blur(8px);color:var(--yazi);padding:.35rem .9rem .35rem .35rem;border-radius:999px;font-weight:600;font-size:.88rem;transition:background .2s,translate .15s}
+#elBtn:hover{translate:0 -2px;background:rgba(20,13,8,.7)}
+#elBtn img{width:30px;height:30px;border-radius:9px}
+.el-kutu{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:rgba(10,7,4,.62);backdrop-filter:blur(6px);padding:1rem}
+.el-kutu[hidden]{display:none}
+.el-kart{position:relative;width:min(520px,100%);background:#111318;color:#fff;border-radius:26px;padding:1.8rem;box-shadow:0 40px 80px rgba(0,0,0,.5);animation:elGir .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes elGir{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.el-kart .el-bas{display:flex;align-items:center;gap:.9rem}
+.el-kart .el-bas img{width:54px;height:54px;border-radius:14px}
+.el-kart .el-bas b{display:block;font-size:1.2rem}.el-kart .el-bas small{color:#a9adb5}
+.el-kart h2{font-family:Fraunces,serif;font-weight:600;font-size:1.8rem;line-height:1.1;margin:1.3rem 0 .5rem}
+.el-kart p{color:#c7cad0;margin:0 0 1.2rem;line-height:1.5}
+.el-linkler{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.el-linkler a{display:block;text-decoration:none;color:#fff;background:#1c1f26;border:1px solid #2c3038;border-radius:16px;padding:.8rem .9rem;transition:border-color .2s,translate .15s}
+.el-linkler a:hover{border-color:#FF514A;translate:0 -2px}
+.el-linkler small{display:block;color:#a9adb5;font-size:.75rem;font-weight:700}.el-linkler b{display:block;font-size:.9rem;margin-top:.15rem;word-break:break-word}
+.el-linkler a.wa{background:#25D366;border-color:#25D366;color:#0b2414}.el-linkler a.wa small{color:#0b2414;opacity:.75}
+.el-kapat{position:absolute;top:1rem;right:1rem;width:38px;height:38px;border-radius:50%;border:1px solid #2c3038;background:none;color:#fff;font-size:1.2rem}
+@media (max-width:860px){#elBtn span{display:none}#elBtn{padding:.3rem}#elBtn img{width:28px;height:28px}.el-linkler{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="a">
+<div class="acilis" aria-hidden="true"><div><i>B</i><b>Bahçe Kahve</b><small>Taş avluda kahve</small></div></div>
+<header class="ust">
+  <a class="marka" href="#"><i>B</i>Bahçe Kahve</a>
+  <nav id="sekmeler" aria-label="Menü bölümleri"></nav>
+  <div class="sag-ust">
+    <button id="elBtn" type="button" aria-haspopup="dialog" aria-label="İletişim · EL Digital Design"><img src="../motor/resim/el-logo.svg" alt=""><span>İletişim</span></button>
+    <button id="kurBtn" type="button" aria-pressed="false">Kendi kahveni yap</button>
+    <button id="sepetAc" class="sepet" type="button" aria-label="Sepet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="sepetSay" hidden>0</span></button>
+  </div>
+</header>
+<main>
+  <section id="sahne" aria-label="Seçili içecek">
+    <div id="arka"></div>
+    <div id="urun" title="Tekrar izle"><img id="fotoN" alt=""><img id="fotoS" alt=""></div>
+    <div id="kur" hidden></div>
+    <div id="isilti"></div>
+    <p class="ipucu">Bardağa dokun, tekrar izle</p>
+  </section>
+  <nav id="liste" aria-label="İçecekler"></nav>
+  <aside class="panel">
+    <div id="urunPanel">
+      <div class="kaydir">
+        <div class="panel-ust"><p class="kat-yazi">Bugün bahçede</p><div class="gezin"><button type="button" data-yon="-1" aria-label="Önceki içecek">‹</button><button type="button" data-yon="1" aria-label="Sonraki içecek">›</button></div></div>
+        <h1 id="ad"></h1>
+        <p id="acik"></p>
+        <span id="fiyat"></span>
+        <p class="etiket">Boy</p><div id="boy"></div>
+        <p class="etiket">İçinde</p><div id="sabit"></div>
+        <p class="etiket">Tarif · çıkarmak için dokun</p><div id="tarif"></div>
+        <p class="etiket">Ekle</p><div id="ekler"></div>
+      </div>
+      <div class="alt"><div class="tutar"><small>Toplam</small><b id="toplam"></b></div><button id="sepetBtn" class="btn" type="button">Sepete ekle</button></div>
+    </div>
+    <div id="kurPanel" hidden>
+      <div class="kaydir">
+        <p class="kat-yazi">Kendi kahveni yap</p>
+        <h1>Bardağı seç, katman katman doldur.</h1>
+        <div id="kurAdim"></div>
+        <div id="kurIcerik"></div>
+        <p class="etiket">Bardağında · çıkarmak için dokun</p><div id="kurKatman"></div>
+      </div>
+      <div class="alt"><div class="tutar"><small>Toplam</small><b id="kurToplam"></b></div><button id="kurTemizle" class="btn ikincil" type="button">Boşalt</button><button id="kurHazir" class="btn ikincil vurgulu" type="button">Hazırla</button><button id="kurSepet" class="btn" type="button">Sepete ekle</button></div>
+    </div>
+  </aside>
+</main>
+<div class="el-kutu" id="elKutu" role="dialog" aria-modal="true" aria-labelledby="elB" hidden>
+  <div class="el-kart">
+    <button type="button" class="el-kapat" id="elKapat" aria-label="Kapat">×</button>
+    <div class="el-bas"><img src="../motor/resim/el-logo.svg" alt="EL Digital Design logosu"><div><b>EL Digital Design</b><small>Web tasarım · 3D sipariş ekranı</small></div></div>
+    <h2 id="elB">Kafenize de böyle bir site?</h2>
+    <p>Bu sayfa örnek bir çalışmadır (Bahçe Kahve ve fiyatlar örnektir). Kendi menünüz ve fotoğraflarınızla aynısını kuralım; bilgi almak ücretsiz.</p>
+    <div class="el-linkler">
+      <a class="wa" href="https://wa.me/905411479771?text=Merhaba%2C%20kafe%20sitesi%20%C3%B6rne%C4%9Finizi%20g%C3%B6rd%C3%BCm%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><small>WhatsApp</small><b>0541 147 97 71</b></a>
+      <a href="https://www.instagram.com/el.digital.design/" target="_blank" rel="noopener"><small>Instagram</small><b>@el.digital.design</b></a>
+      <a href="mailto:eldigitaldesign.tr@outlook.com"><small>E-posta</small><b>eldigitaldesign.tr@outlook.com</b></a>
+      <a href="https://eldigitalstudio.pages.dev/tr/" target="_blank" rel="noopener"><small>Tüm işlerimiz</small><b>eldigitalstudio.pages.dev</b></a>
+    </div>
+  </div>
+</div>
+<div id="tost" role="status"></div>
+<script src="veri.js"></script>
+<script src="motor.js"></script>
+<script>
+if (new URLSearchParams(location.search).has("sabit")) document.querySelector(".acilis").remove();
+KAFE.baslat();
+document.querySelector(".gezin").addEventListener("click", (e) => { const b = e.target.closest("[data-yon]"); if (b) dispatchEvent(new KeyboardEvent("keydown", { key: +b.dataset.yon > 0 ? "ArrowRight" : "ArrowLeft" })); });
+const elK = document.getElementById("elKutu"), elAc = () => { elK.hidden = false; document.getElementById("elKapat").focus(); }, elKap = () => { elK.hidden = true; document.getElementById("elBtn").focus(); };
+document.getElementById("elBtn").onclick = elAc; document.getElementById("elKapat").onclick = elKap;
+elK.addEventListener("click", (e) => { if (e.target === elK) elKap(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !elK.hidden) elKap(); }, true);
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MADO · Konsept web sitesi (resmi site değildir)</title>
+<meta name="description" content="MADO için konsept tasarım: dönen sinide tabakların içindekiler, kendi kahvaltı sinini kur, kat kat dövme dondurma. Resmi site değildir.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c3a2a">
+<link rel="icon" href="../motor/resim/el-logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../motor/resim/el-apple.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor/kutuphane/lenis.css">
+<link rel="stylesheet" href="sini.css">
+</head>
+<body>
+<a class="atla" href="#ana">İçeriğe geç</a>
+<header class="ust" id="ust">
+  <a class="marka" href="#" aria-label="MADO ana sayfa"><b>MADO</b><small>Maraş · 1850'lerden beri</small></a>
+  <nav class="menu-nav" aria-label="Bölümler">
+    <a href="#sini">Tabaklar</a><a href="#kur">Sinini kur</a><a href="#dondurma">Dondurma</a><a href="#defter">Menü</a><a href="#hikaye">Hikâye</a>
+  </nav>
+  <div class="ust-sag"><button id="elBtn" type="button" aria-haspopup="dialog" aria-label="İletişim · EL Digital Design"><img src="../motor/resim/el-logo.svg" alt=""><span>İletişim</span></button><a class="ust-btn" href="#sube">Şubeler</a></div>
+</header>
+
+<main id="ana">
+  <!-- 1 · Dönen sini -->
+  <section class="kahraman" id="sini" aria-label="Tabaklar ve içindekiler">
+    <div class="k-yazi">
+      <p class="ust-etiket" id="tKat"></p>
+      <h1 id="tAd"></h1>
+      <p class="k-alt">Tabağın içinde ne var, tek tek gör.</p>
+      <h2 class="ic-baslik">İçindekiler <span id="tSay"></span></h2>
+      <ul id="tIc" class="icindekiler"></ul>
+      <div class="gezin">
+        <button type="button" id="tGeri" aria-label="Önceki tabak">←</button>
+        <div id="tNokta" class="noktalar" role="tablist" aria-label="Tabak seç"></div>
+        <button type="button" id="tIleri" aria-label="Sonraki tabak">→</button>
+      </div>
+    </div>
+    <div class="k-sahne">
+      <svg class="dairesel" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="daire" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#daire" id="dYazi"></textPath></text></svg>
+      <div class="sini-dis"><img class="sini-bos" id="siniBos" alt=""><div class="tabak-yer" id="tabakYer"></div></div>
+      <div class="buhar" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <div class="akan" aria-hidden="true"><div id="akan"></div></div>
+
+  <!-- 2 · Sinini kur -->
+  <section class="kur" id="kur" aria-labelledby="kurB">
+    <div class="kur-ic">
+      <div class="kur-sol">
+        <p class="ust-etiket">Kahvaltı ekstraları</p>
+        <h2 id="kurB">Sinini kendin kur</h2>
+        <p class="aciklama">Menüdeki kahvaltı ekstralarından istediğini, istediğin kadar ekle. Her dokunuş sinine bir tabak daha koyar. Sonra listeyi garsona göster.</p>
+        <div id="malzeme" class="malzeme"></div>
+      </div>
+      <div class="kur-sag">
+        <div class="masa" id="masa">
+          <div class="kur-sini" id="kurSini"><img id="kurSiniImg" alt=""></div>
+          <p class="bos-yazi" id="bosYazi">Sinin boş · soldan bir tabak seç</p>
+        </div>
+        <div class="kur-alt">
+          <div><small>Sininde</small><b id="kurSay">0 tabak</b></div>
+          <button type="button" class="btn ikincil" id="kurBosalt">Boşalt</button>
+          <button type="button" class="btn" id="kurGoster">Garsona göster</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Kat kat dondurma -->
+  <section class="dondurma" id="dondurma" aria-labelledby="donB">
+    <div class="don-ic">
+      <div class="don-sahne">
+        <div class="don-tabak" id="donTabak"><div class="don-yigin" id="donYigin"></div><div class="don-tabak-alt"></div></div>
+      </div>
+      <div class="don-yazi">
+        <p class="ust-etiket">Şekersiz dövme dondurma · 1–4 kat</p>
+        <h2 id="donB">Katını sen seç</h2>
+        <p class="aciklama">Menüde şekersiz dövme dondurmalar 1'den 4 kata kadar servis ediliyor. Çeşidine dokun, kat kat üst üste koy.</p>
+        <div id="donCesit" class="don-cesit"></div>
+        <div class="don-kat"><span id="donKatYazi">0 / 4 kat</span><button type="button" class="metin-btn" id="donSil">Tabağı boşalt</button></div>
+        <ol id="donListe" class="don-liste"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Menü defteri -->
+  <section class="defter" id="defter" aria-labelledby="defB">
+    <div class="def-ic">
+      <div class="def-bas"><p class="ust-etiket">Resmi menüden</p><h2 id="defB">Menü defteri</h2></div>
+      <div id="defSekme" class="def-sekme" role="tablist" aria-label="Menü bölümleri"></div>
+      <div class="kitap"><div class="sayfa" id="sayfa"></div></div>
+      <p class="not">Menüde fiyat yer almıyor; fiyatlar şubede. Fotoğraflar temsilidir, servis şekli şubeye göre değişebilir.</p>
+    </div>
+  </section>
+
+  <!-- 5 · Tatlı ve içecek kartları -->
+  <section class="kartlar" aria-labelledby="kartB">
+    <div class="kart-bas"><p class="ust-etiket">Sıcak, soğuk, sütlü</p><h2 id="kartB">Bir de bunlar</h2></div>
+    <div class="kart-ray" id="kartRay"></div>
+  </section>
+
+  <!-- 6 · Hikâye / galeri -->
+  <section class="hikaye" id="hikaye" aria-labelledby="hikB">
+    <div class="hik-bas"><p class="ust-etiket">Maraş'tan</p><h2 id="hikB">Dövülerek yapılır</h2></div>
+    <div class="seritler" id="seritler"></div>
+  </section>
+
+  <!-- 7 · Şube -->
+  <section class="sube" id="sube" aria-labelledby="subeB">
+    <img id="subeFoto" alt="" loading="lazy">
+    <div class="sube-ic"><h2 id="subeB"></h2><p id="subeYazi"></p><a class="btn" id="subeLink" target="_blank" rel="noopener"></a></div>
+  </section>
+  <section class="el-blok" id="iletisim" aria-labelledby="elBlokB">
+    <div class="el-blok-ic">
+      <div><div class="el-bas"><img src="../motor/resim/el-logo.svg" alt="EL Digital Design logosu"><div><b>EL Digital Design</b><small>Bu konsepti tasarlayan stüdyo</small></div></div>
+      <h2 id="elBlokB">İşletmenize de böyle bir site?</h2><p>Bu sayfa MADO için hazırladığımız bir konsept çalışmadır, MADO'nun resmi sitesi değildir. Kendi menünüz ve fotoğraflarınızla benzerini kuralım; bilgi almak ücretsiz.</p></div>
+    <div class="el-linkler">
+      <a class="wa" href="https://wa.me/905411479771?text=Merhaba%2C%20MADO%20konsept%20sitenizi%20g%C3%B6rd%C3%BCm%2C%20i%C5%9Fletmem%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><small>WhatsApp</small><b>0541 147 97 71</b></a>
+      <a href="https://www.instagram.com/el.digital.design/" target="_blank" rel="noopener"><small>Instagram</small><b>@el.digital.design</b></a>
+      <a href="mailto:eldigitaldesign.tr@outlook.com"><small>E-posta</small><b>eldigitaldesign.tr@outlook.com</b></a>
+      <a href="https://eldigitalstudio.pages.dev/tr/" target="_blank" rel="noopener"><small>Tüm işlerimiz</small><b>eldigitalstudio.pages.dev</b></a>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <p id="konsept"></p>
+  <p>Tasarım: <a href="#iletisim">EL Digital Design</a> · Görseller yapay zekâ ile üretilmiş temsili görsellerdir.</p>
+</footer>
+
+<div class="garson" id="garson" role="dialog" aria-modal="true" aria-labelledby="garsonB" hidden>
+  <div class="garson-kart"><h3 id="garsonB">Sinim</h3><ol id="garsonListe"></ol><button type="button" class="btn" id="garsonKapat">Tamam</button></div>
+</div>
+<div class="el-kutu" id="elKutu" role="dialog" aria-modal="true" aria-labelledby="elKutuB" hidden>
+  <div class="el-kart">
+    <button type="button" class="el-kapat" id="elKapat" aria-label="Kapat">×</button>
+    <div class="el-bas"><img src="../motor/resim/el-logo.svg" alt=""><div><b>EL Digital Design</b><small>Web tasarım · 3D sipariş ekranı</small></div></div>
+    <h2 id="elKutuB">İşletmenize de böyle bir site?</h2>
+    <p>Bu sayfa konsept çalışmadır, MADO'nun resmi sitesi değildir. Benzerini sizin için kuralım.</p>
+    <div class="el-linkler">
+      <a class="wa" href="https://wa.me/905411479771?text=Merhaba%2C%20MADO%20konsept%20sitenizi%20g%C3%B6rd%C3%BCm%2C%20i%C5%9Fletmem%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><small>WhatsApp</small><b>0541 147 97 71</b></a>
+      <a href="https://www.instagram.com/el.digital.design/" target="_blank" rel="noopener"><small>Instagram</small><b>@el.digital.design</b></a>
+      <a href="mailto:eldigitaldesign.tr@outlook.com"><small>E-posta</small><b>eldigitaldesign.tr@outlook.com</b></a>
+      <a href="https://eldigitalstudio.pages.dev/tr/" target="_blank" rel="noopener"><small>Tüm işlerimiz</small><b>eldigitalstudio.pages.dev</b></a>
+    </div>
+  </div>
+</div>
+<div id="tost" role="status" aria-live="polite"></div>
+<script src="veri.js"></script>
+<script src="sini.js"></script>
+<script src="../motor/kutuphane/gsap.min.js"></script>
+<script src="../motor/kutuphane/ScrollTrigger.min.js"></script>
+<script src="../motor/kutuphane/lenis.min.js"></script>
+<script src="efekt.js"></script>
+</body>
+</html>

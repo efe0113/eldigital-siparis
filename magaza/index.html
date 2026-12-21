@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mağaza · Web sitesi, 3D QR menü, site düzeltme · EL Digital Design</title>
+<meta name="description" content="İşletmeniz için web sitesi, 3D QR menü ve hazır site düzeltme. Fiyatlar açık, siparişi verin, sizi arayalım.">
+<meta name="theme-color" content="#111318">
+<meta property="og:title" content="EL Digital Design · Mağaza">
+<meta property="og:description" content="Web sitesi 7.999 TL, 3D QR menü 4.999 TL, site düzeltme 3.999 TL. Siparişi verin, sizi arayalım.">
+<meta property="og:image" content="img/is-tantunistan.jpg">
+<link rel="icon" href="../motor/resim/el-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../motor/resim/el-apple.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--zemin:#111318;--yuzey:#1a1d24;--yuzey2:#22262f;--cizgi:rgba(255,255,255,.09);--yazi:#f3f1ee;--soluk:#a6a9b1;--vurgu:#FF514A;--vurgu2:#ff7a5c;--yesil:#3ecf8e;--r:22px;--gen:1180px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--zemin);color:var(--yazi);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.kilit{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.ic{width:min(var(--gen),100% - 40px);margin-inline:auto}
+.atla{position:absolute;left:-999px}.atla:focus{left:16px;top:16px;z-index:9;background:#fff;color:#000;padding:8px 14px;border-radius:8px}
+header{position:sticky;top:0;z-index:5;background:rgba(17,19,24,.94);border-bottom:1px solid var(--cizgi)}
+header .ic{display:flex;align-items:center;gap:24px;height:68px}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}
+.marka img{width:34px;height:34px;border-radius:9px}
+.marka small{display:block;font-weight:500;font-size:.78rem;color:var(--soluk);line-height:1.1}
+nav{margin-inline-start:auto;display:flex;gap:6px}
+nav a{text-decoration:none;color:var(--soluk);font-weight:600;font-size:.94rem;padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
+nav a:hover{color:var(--yazi);background:var(--yuzey2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;background:var(--vurgu);color:#fff;border:0;transition:transform .15s,background .2s;white-space:nowrap}
+.btn:hover{background:var(--vurgu2);transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn.ikincil{background:transparent;border:1px solid rgba(255,255,255,.22);color:var(--yazi)}
+.btn.ikincil:hover{background:var(--yuzey2)}
+header .btn{padding:9px 18px;font-size:.92rem}
+.etiket{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vurgu)}
+/* giriş */
+.giris{padding:72px 0 36px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+h1{font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.04;letter-spacing:-.03em;font-weight:800;margin-top:14px}
+h1 em{font-style:normal;color:var(--vurgu)}
+.giris p{color:var(--soluk);font-size:1.1rem;max-width:52ch;margin-top:18px}
+.giris .dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.adimlar{list-style:none;padding:0;display:grid;gap:12px;counter-reset:a}
+.adimlar li{counter-increment:a;display:flex;gap:16px;align-items:flex-start;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:18px;padding:18px 20px}
+.adimlar li::before{content:counter(a);flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,81,74,.15);color:var(--vurgu);font-weight:800;display:grid;place-items:center}
+.adimlar b{display:block}
+.adimlar span{color:var(--soluk);font-size:.94rem}
+section{padding:44px 0}
+.bas{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.1;font-weight:800}
+.bas p{color:var(--soluk);max-width:46ch}
+/* ürünler */
+.urunler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.urun{display:flex;flex-direction:column;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--r);overflow:hidden;transition:transform .2s,border-color .2s}
+.urun:hover{transform:translateY(-3px);border-color:rgba(255,81,74,.45)}
+.urun-gorsel{aspect-ratio:16/11;overflow:hidden;background:#0c0d10;position:relative}
+.urun-gorsel img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.urun:hover .urun-gorsel img{transform:scale(1.03)}
+.urun-yazi{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.urun h3{font-size:1.22rem;letter-spacing:-.01em}
+.urun p{color:var(--soluk);font-size:.95rem}
+.urun ul{list-style:none;padding:0;display:grid;gap:5px;font-size:.92rem;margin-top:4px;flex:1}
+.urun li{display:flex;gap:8px}.urun li::before{content:"✓";color:var(--vurgu);font-weight:800}
+.fiyat{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.fiyat b{font-size:1.7rem;letter-spacing:-.02em}
+.fiyat small{color:var(--soluk)}
+.urun .dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.urun .dugmeler .btn{padding:11px 14px;font-size:.92rem}
+.urun .dugmeler .btn:only-child{grid-column:1/-1}
+.yakinda{position:absolute;left:14px;top:14px;background:var(--yesil);color:#06281a;font-size:.78rem;font-weight:800;padding:5px 11px;border-radius:999px}
+/* yakında görselleri (fotoğraf yerine) */
+.ciz{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#2a1d1d,#121419 70%)}
+.tel{width:52%;max-width:200px;aspect-ratio:9/16;border-radius:26px;background:#0b0c0f;border:2px solid #2c3039;padding:18px 10px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.bil{background:#1f232b;border-radius:12px;padding:8px 10px;font-size:.66rem;line-height:1.35;color:#d9d9de}
+.bil b{display:block;color:#fff;font-size:.7rem}
+.bil.k{border-inline-start:3px solid var(--vurgu)}
+.bil.y{border-inline-start:3px solid var(--yesil)}
+.tablo{width:78%;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.tablo i{height:30px;border-radius:7px;background:#232731}
+.tablo i.a{background:rgba(255,81,74,.6)}.tablo i.b{background:rgba(62,207,142,.55)}.tablo i.c{background:rgba(255,190,90,.55)}
+/* işler */
+.filtre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filtre button{background:var(--yuzey);border:1px solid var(--cizgi);color:var(--soluk);font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;transition:all .2s}
+.filtre button:hover{color:var(--yazi)}
+.filtre button[aria-pressed="true"]{background:var(--yazi);color:var(--zemin);border-color:var(--yazi)}
+.isler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.is{display:flex;flex-direction:column;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s,border-color .2s}
+a.is:hover{transform:translateY(-3px);border-color:rgba(255,81,74,.45)}
+.is:focus-visible{outline:3px solid var(--vurgu);outline-offset:3px}
+.is-gorsel{aspect-ratio:16/10;overflow:hidden;background:#0c0d10;position:relative}
+.is-gorsel img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+a.is:hover .is-gorsel img{transform:scale(1.03)}
+.durum{position:absolute;right:10px;top:10px;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(17,19,24,.88);border:1px solid var(--cizgi)}
+.durum.canli{color:var(--yesil)}
+.durum.kapali{color:var(--soluk)}
+.is-yazi{padding:12px 14px 14px}
+.is h3{font-size:1rem;letter-spacing:-.01em}
+.is p{color:var(--soluk);font-size:.85rem;line-height:1.45}
+.is[hidden]{display:none}
+.not{color:var(--soluk);font-size:.86rem;margin-top:16px}
+/* iletişim */
+.iletisim{background:var(--vurgu);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.iletisim h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.iletisim p{opacity:.9;margin-top:10px}
+.linkler{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.linkler a{background:rgba(0,0,0,.16);border-radius:16px;padding:14px 16px;text-decoration:none;transition:background .2s}
+.linkler a:hover{background:rgba(0,0,0,.28)}
+.linkler small{display:block;opacity:.8;font-size:.8rem;font-weight:600}
+.linkler b{font-size:.98rem;overflow-wrap:anywhere}
+.linkler a.genis{grid-column:1/-1}
+footer{padding:36px 0 48px;color:var(--soluk);font-size:.88rem}
+footer .ic{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--cizgi);padding-top:24px}
+/* sipariş çekmecesi */
+.perde{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.perde.acik{opacity:1;pointer-events:auto}
+.cekmece{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:var(--yuzey);border-inline-start:1px solid var(--cizgi);z-index:21;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cekmece.acik{transform:none}
+.cek-bas{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--cizgi)}
+.cek-bas h2{font-size:1.3rem}
+.kapat{background:var(--yuzey2);border:0;color:var(--yazi);width:38px;height:38px;border-radius:50%;font-size:1.2rem}
+form{padding:22px 24px;display:flex;flex-direction:column;gap:14px;overflow:auto;flex:1}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.9rem}
+input,select,textarea{font:inherit;font-weight:500;background:var(--zemin);color:var(--yazi);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--vurgu);outline-offset:1px;border-color:transparent}
+textarea{min-height:84px;resize:vertical}
+.secili{background:var(--zemin);border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.secili span:last-child{color:var(--vurgu)}
+.kucuk{color:var(--soluk);font-size:.84rem;font-weight:500}
+.tamam{display:none;padding:32px 24px;text-align:center;flex-direction:column;gap:12px;align-items:center}
+.tamam.acik{display:flex}
+.tamam .ok{width:64px;height:64px;border-radius:50%;background:rgba(62,207,142,.15);color:var(--yesil);font-size:2rem;display:grid;place-items:center}
+.tamam p{color:var(--soluk)}
+@media (max-width:980px){.isler{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .giris,.iletisim{grid-template-columns:1fr}
+  .urunler{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .iletisim{padding:32px 24px}
+  nav{display:none}
+  header .btn{margin-inline-start:auto}
+}
+@media (max-width:640px){.isler{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .urunler{grid-template-columns:1fr}
+  .giris{padding:44px 0 20px}
+  .bas{flex-direction:column;align-items:flex-start}
+  .linkler{grid-template-columns:1fr}
+  .marka small{display:none}
+  .isler{gap:10px}
+  .is-yazi{padding:10px 11px 12px}
+  .is p{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="atla" href="#ana">İçeriğe geç</a>
+<header>
+  <div class="ic">
+    <a class="marka" href="#"><img src="../motor/resim/el-logo.svg" alt="EL Digital Design logosu"><span>EL Digital Design<small>Web tasarım · 3D QR menü</small></span></a>
+    <nav aria-label="Bölümler"><a href="#urunler">Ürünler</a><a href="#isler">İşlerimiz</a><a href="../demolar/">Demolar</a><a href="#iletisim">İletişim</a></nav>
+    <a class="btn" href="#urunler">Sipariş ver</a>
+  </div>
+</header>
+
+<main id="ana">
+  <div class="ic giris">
+    <div>
+      <span class="etiket">Mağaza</span>
+      <h1>İşletmenize <em>web sitesi</em> ve 3D QR menü, fiyatı belli.</h1>
+      <p>Ürünü seçin, adınızı ve numaranızı bırakın. Aynı gün sizi arıyoruz, ödeme yalnızca konuştuktan ve ne yapacağımız netleştikten sonra.</p>
+      <div class="dugmeler"><a class="btn" href="#urunler">Ürünleri gör</a><a class="btn ikincil" href="../demolar/">Demoları dene →</a></div>
+    </div>
+    <ol class="adimlar">
+      <li><div><b>Ürünü seçin</b><span>Fiyatlar aşağıda açık. Demoya bakıp karar verin.</span></div></li>
+      <li><div><b>Numaranızı bırakın</b><span>Sipariş bize anında düşer, kart bilgisi istenmez.</span></div></li>
+      <li><div><b>Sizi arayalım</b><span>Menünüzü, fotoğraflarınızı konuşur, işe başlarız.</span></div></li>
+    </ol>
+  </div>
+
+  <section id="urunler" aria-labelledby="urunB">
+    <div class="ic">
+      <div class="bas"><h2 id="urunB">Ürünler</h2><p>Kurulum fiyatları tek seferliktir. Alan adı ve barındırma ilk yıl bizden.</p></div>
+      <div class="urunler">
+
+        <article class="urun" id="tam-set">
+          <div class="urun-gorsel"><img src="img/is-tantunistan.jpg" alt="Web sitesi ve 3D QR menünün birlikte kurulduğu bir işletme sitesi" loading="lazy"><span class="yakinda">En avantajlı</span></div>
+          <div class="urun-yazi">
+            <h3>Tam set: site + 3D QR menü + vardiya</h3>
+            <p>İşletmenin ihtiyacı olan her şey tek pakette.</p>
+            <ul><li>Telefonda kusursuz açılan web sitesi</li><li>Masadan sipariş alan 3D QR menü</li><li>Vardiya programı: hazır olunca ücretsiz eklenir</li><li>1 yıllık alan adı bizden</li></ul>
+            <div class="fiyat"><b>9.999 TL</b><small><s>13.000 TL+</s> · tek sefer</small></div>
+            <div class="dugmeler"><a class="btn ikincil" href="../demolar/">Demoyu dene</a><button class="btn" type="button" data-siparis="Tam set (site + 3D QR menü + vardiya + alan adı)" data-fiyat="9.999 TL">Sipariş ver</button></div>
+          </div>
+        </article>
+
+        <article class="urun">
+          <div class="urun-gorsel"><img src="img/is-oscar.jpg" alt="Hazırladığımız bir otel sitesinin masaüstü görünümü" loading="lazy"></div>
+          <div class="urun-yazi">
+            <h3>Yeni web sitesi</h3>
+            <p>İşletmenize özel, telefonda kusursuz açılan site.</p>
+            <ul><li>Menü, fotoğraflar, saatler, yol tarifi</li><li>Tek dokunuşla arama ve WhatsApp</li><li>Google'da çıkması için temel ayarlar</li></ul>
+            <div class="fiyat"><b>7.999 TL</b><small>tek sefer</small></div>
+            <div class="dugmeler"><a class="btn ikincil" href="#isler">Örnekler</a><button class="btn" type="button" data-siparis="Yeni web sitesi" data-fiyat="7.999 TL">Sipariş ver</button></div>
+          </div>
+        </article>
+
+        <article class="urun">
+          <div class="urun-gorsel"><img src="../demolar/img/burger.jpg" alt="Burger 3D QR menü demosunun telefon görünümü" loading="lazy"></div>
+          <div class="urun-yazi">
+            <h3>3D QR menü</h3>
+            <p>Müşteri masadaki QR'ı okutur, ürünü kat kat görür, siparişi kendi verir.</p>
+            <ul><li>Siparişler sesli uyarıyla panele düşer</li><li>Masa QR'ları ve mutfak fişi dahil</li><li>Fiyat ve tükendi bilgisi sizde</li></ul>
+            <div class="fiyat"><b>4.999 TL</b><small>kurulum</small></div>
+            <div class="dugmeler"><a class="btn ikincil" href="../demolar/">Demoyu dene</a><button class="btn" type="button" data-siparis="3D QR menü" data-fiyat="4.999 TL">Sipariş ver</button></div>
+          </div>
+        </article>
+
+        <article class="urun">
+          <div class="urun-gorsel"><img src="img/is-svggarage.jpg" alt="Yeniden düzenlediğimiz bir oto servis sitesinin yeni hali" loading="lazy"></div>
+          <div class="urun-yazi">
+            <h3>Hazır site düzeltme</h3>
+            <p>Siteniz var ama eski mi, yavaş mı, telefonda bozuk mu? Baştan elden geçirelim.</p>
+            <ul><li>Yeni görünüm, mevcut içerikle</li><li>Telefon uyumu ve hız</li><li>Kırık link, eksik bilgi temizliği</li></ul>
+            <div class="fiyat"><b>3.999 TL</b><small>tek sefer</small></div>
+            <div class="dugmeler"><button class="btn" type="button" data-siparis="Hazır site düzeltme" data-fiyat="3.999 TL">Sipariş ver</button></div>
+          </div>
+        </article>
+
+        <article class="urun">
+          <div class="urun-gorsel"><div class="ciz" aria-hidden="true"><div class="tel"><div class="bil k"><b>Cevapsız arama</b>0532 ••• •• 18 · 14:02</div><div class="bil y"><b>Otomatik mesaj gitti ✓</b>"Merhaba, şu an meşgulüz. Menümüz ve sipariş linki burada…"</div></div></div><span class="yakinda">Çok yakında</span></div>
+          <div class="urun-yazi">
+            <h3>Cevapsız arama mesajı</h3>
+            <p>Telefona bakamadığınızda arayan kişiye otomatik mesaj gider, müşteri kaçmaz.</p>
+            <ul><li>Mesajı siz yazarsınız</li><li>Menü, sipariş veya randevu linki</li><li>Kurulum yok, aylık ödeme</li></ul>
+            <div class="fiyat"><b>299 TL</b><small>/ ay</small></div>
+            <div class="dugmeler"><button class="btn" type="button" data-siparis="Cevapsız arama mesajı (ön kayıt)" data-fiyat="299 TL / ay">Ön kayıt ol</button></div>
+          </div>
+        </article>
+
+        <article class="urun">
+          <div class="urun-gorsel"><div class="ciz" aria-hidden="true"><div class="tablo"><i class="a"></i><i class="b"></i><i></i><i class="a"></i><i class="c"></i><i class="b"></i><i class="a"></i><i class="c"></i><i></i><i class="b"></i><i></i><i class="c"></i><i class="b"></i><i class="a"></i><i></i><i class="a"></i><i></i><i class="b"></i><i class="c"></i><i class="a"></i></div></div><span class="yakinda">Yakında</span></div>
+          <div class="urun-yazi">
+            <h3>Vardiya ve mesai</h3>
+            <p>Haftalık vardiyayı telefondan dağıtın, çalışanlar QR ile giriş çıkış yapsın.</p>
+            <ul><li>Çalışan kendi vardiyasını görür</li><li>Haftalık saat raporu</li><li>45 saati geçince uyarı</li></ul>
+            <div class="fiyat"><b>Ön kayıt</b><small>fiyat açıklanacak</small></div>
+            <div class="dugmeler"><button class="btn" type="button" data-siparis="Vardiya ve mesai (ön kayıt)" data-fiyat="Ön kayıt">Ön kayıt ol</button></div>
+          </div>
+        </article>
+
+
+      </div>
+    </div>
+  </section>
+
+  <section id="isler" aria-labelledby="isB">
+    <div class="ic">
+      <div class="bas"><h2 id="isB">İşlerimiz</h2><p>Bugüne kadar yaptığımız siteler. Yayında olanlara dokunup gezebilirsiniz.</p></div>
+      <div class="filtre" role="group" aria-label="İşleri süz">
+        <button type="button" aria-pressed="true" data-f="hepsi">Hepsi</button>
+        <button type="button" aria-pressed="false" data-f="musteri">Müşteri işleri</button>
+        <button type="button" aria-pressed="false" data-f="yenileme">Yeniden tasarım</button>
+        <button type="button" aria-pressed="false" data-f="sanatci">Sanatçı siteleri</button>
+        <button type="button" aria-pressed="false" data-f="sektor">Sektör siteleri</button>
+      </div>
+      <div class="isler" id="islerListe"></div>
+      <p class="not">Yeniden tasarımlar, işletmelerin mevcut sitelerinden yola çıkarak hazırladığımız örneklerdir. Sanatçı siteleri konsept çalışmalardır; kişilerle resmi bir bağımız yoktur.</p>
+    </div>
+  </section>
+
+  <section id="iletisim" aria-labelledby="iletB">
+    <div class="ic">
+      <div class="iletisim">
+        <div><h2 id="iletB">Önce konuşmak mı istersiniz?</h2><p>Sipariş vermeden de yazabilirsiniz. Bilgi almak ücretsiz.</p></div>
+        <div class="linkler">
+          <a href="https://wa.me/905411479771?text=Merhaba%2C%20ma%C4%9Fazan%C4%B1z%C4%B1%20g%C3%B6rd%C3%BCm%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><small>WhatsApp</small><b>0541 147 97 71</b></a>
+          <a href="https://www.instagram.com/el.digital.design/" target="_blank" rel="noopener"><small>Instagram</small><b>@el.digital.design</b></a>
+          <a class="genis" href="mailto:eldigitaldesign.tr@outlook.com"><small>E-posta</small><b>eldigitaldesign.tr@outlook.com</b></a>
+          <a href="tel:+905411479771"><small>Telefon</small><b>0541 147 97 71</b></a>
+          <a href="../demolar/"><small>Demolar</small><b>Tüm demolar</b></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="ic"><span>© 2026 EL Digital Design</span><span>Fiyatlara KDV dahil değildir.</span></div></footer>
+
+<div class="perde" id="perde"></div>
+<aside class="cekmece" id="cekmece" role="dialog" aria-modal="true" aria-labelledby="cekB" aria-hidden="true">
+  <div class="cek-bas"><h2 id="cekB">Sipariş</h2><button class="kapat" type="button" id="kapat" aria-label="Kapat">×</button></div>
+  <form id="form" novalidate>
+    <div class="secili"><span id="sUrun">Ürün</span><span id="sFiyat"></span></div>
+    <label>Adınız<input name="ad" autocomplete="name" required maxlength="80"></label>
+    <label>Telefon numaranız<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05xx xxx xx xx" maxlength="20"></label>
+    <label>İşletme adı<input name="isletme" autocomplete="organization" maxlength="120"></label>
+    <label>Şehir<input name="sehir" maxlength="60"></label>
+    <label><span>Notunuz <span class="kucuk">(isteğe bağlı)</span></span><textarea name="not" maxlength="600" placeholder="Mevcut siteniz, Instagram hesabınız, istedikleriniz…"></textarea></label>
+    <p class="kucuk">Kart bilgisi istemiyoruz. Siparişiniz bize düşer, sizi arayıp detayları konuşuruz.</p>
+    <button class="btn" type="submit">Siparişi gönder</button>
+  </form>
+  <div class="tamam" id="tamam"><div class="ok">✓</div><h2>Siparişiniz alındı</h2><p>En kısa sürede sizi arayacağız. Beklemek istemezseniz WhatsApp'tan da yazabilirsiniz.</p><a class="btn ikincil" href="https://wa.me/905411479771" target="_blank" rel="noopener">WhatsApp'tan yaz</a></div>
+</aside>
+
+<script>
+const ISLER=[
+ ["tantunistan","Tantunİstan","Tantuni dükkânı · site + 3D sipariş","musteri","https://tantunistan.pages.dev/",1],
+ ["sensor","Sensör Güvenlik","Yangın ve güvenlik firması, Ankara","musteri","https://sensorguvenlik.pages.dev/",1],
+ ["4te4","4te4 Pizza","Dijital menü","musteri","https://4te4menu.pages.dev/",1],
+ ["levelup","Level Up Arena","Oyun salonu sitesi","musteri","https://upcafetr.netlify.app/",1],
+ ["aganta","Aganta","Elektrik mühendislik firması","musteri","https://aganta.netlify.app/",1],
+ ["tarbat","Tarbat","Güneş enerjisi (GES) firması","musteri","https://tarbattr.lovable.app/",1],
+ ["svggarage","SVG Garage","Oto servis sitesi","musteri","",0],
+ ["oscar","Oscar Hotel","Otel · Marmaris","yenileme","https://eldigitalstudio.pages.dev/yeni/oscar/",1],
+ ["mynos","Mynos","Yalıkavak, Bodrum","yenileme","https://eldigitalstudio.pages.dev/yeni/mynos/",1],
+ ["fener","Fener Restaurant","Lara, Antalya","yenileme","https://eldigitalstudio.pages.dev/yeni/fener/",1],
+ ["zulu","Zulu Adrasan Hotel","Adrasan, Antalya","yenileme","https://eldigitalstudio.pages.dev/yeni/zulu/",1],
+ ["armada","Armada Otel","Sultanahmet, İstanbul","yenileme","https://eldigitalstudio.pages.dev/yeni/armada/",1],
+ ["viktor","Viktor Levi","Şarap evi, Moda (konsept)","yenileme","https://eldigitalstudio.pages.dev/yeni/viktor-levi/",1],
+ ["nails","Nails","Güzellik salonu · ABD","yenileme","https://eldigitalstudio.pages.dev/new/nails/",1],
+ ["spella","Spella Caffè","Espresso · Portland, ABD","yenileme","https://eldigitalstudio.pages.dev/new/spella/",1],
+ ["ringside","RingSide Steakhouse","Portland, ABD","yenileme","https://eldigitalstudio.pages.dev/new/ringside/",1],
+ ["dandrews","D'Andrews Bakery","Nashville, ABD","yenileme","https://eldigitalstudio.pages.dev/new/dandrews/",1],
+ ["tilia","Tilia","Restoran · Minneapolis, ABD","yenileme","https://eldigitalstudio.pages.dev/new/tilia/",1],
+ ["shoal","Shoal Creek Saloon","Austin, ABD (konsept)","yenileme","https://eldigitalstudio.pages.dev/new/shoal-creek/",1],
+ ["futrell","Futrell Autowerks","Oto servis · Oregon, ABD","yenileme","https://eldigitalstudio.pages.dev/new/futrell/",1],
+ ["campagne","Café Campagne","Fransız mutfağı · Seattle, ABD","yenileme","https://eldigitalstudio.pages.dev/new/campagne/",1],
+ ["motive","Motive","Rapçi konsept sitesi","sanatci","https://motivetr.pages.dev/",1],
+ ["batuflex","Batuflex","Rapçi konsept sitesi","sanatci","https://batuflextr.pages.dev/",1],
+ ["blok3","Blok3","Rapçi konsept sitesi","sanatci","https://blok3tr.pages.dev/",1],
+ ["lvbelc5","Lvbel C5","Rapçi konsept sitesi","sanatci","https://lvbelc5tr.netlify.app/",1],
+ ["uzi","Uzi","Rapçi konsept sitesi","sanatci","",0],
+ ["ati242","Ati242","Rapçi konsept sitesi","sanatci","",0],
+ ["era7capone","Era7capone","Rapçi konsept sitesi","sanatci","",0],
+ ["dis","Diş kliniği","Sektör örneği","sektor","https://eldisklinigidemo.netlify.app/",1],
+ ["emlak","Emlak ofisi","Sektör örneği","sektor","https://elemlakdemo.netlify.app/",1],
+ ["oto","Oto detailing","Sektör örneği","sektor","https://otodetailingdemo.netlify.app/",1]
+];
+</script>
+<script src="magaza.js"></script>
+</body>
+</html>

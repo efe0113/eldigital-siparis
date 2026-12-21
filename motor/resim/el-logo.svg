@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="EL Digital Design">
+  <rect width="200" height="200" rx="44" fill="#111318"/>
+  <g stroke="#FF514A" stroke-width="12" fill="none" stroke-linecap="square">
+    <path d="M30 64 V30 H64"/>
+    <path d="M170 136 V170 H136"/>
+  </g>
+  <g fill="#FFFFFF">
+    <rect x="52" y="58" width="18" height="84"/>
+    <rect x="52" y="58" width="46" height="18"/>
+    <rect x="52" y="91" width="38" height="18"/>
+    <rect x="52" y="124" width="46" height="18"/>
+    <rect x="108" y="58" width="18" height="84"/>
+    <rect x="108" y="124" width="42" height="18"/>
+  </g>
+</svg>
